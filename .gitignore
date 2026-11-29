@@ -7,8 +7,9 @@ client/.next*/
 client/tsconfig.tsbuildinfo
 out/
 dist/
-# Requirement description files (tracked for project documentation)
-about_project_description_draft_01.txt
+
+# Requirement folder (synthetic data and drafts - not for GitHub)
+requirements/
 
 # Env & secrets
 .env
