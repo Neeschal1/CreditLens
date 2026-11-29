@@ -1,2 +1,0 @@
-title: CreditLens-Intelligent Credit Risk Assessment System
-slight description: A machine learning-based application that evaluates a borrower's financial profile and estimates the probability that they might default on a loan.
