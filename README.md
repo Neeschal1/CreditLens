@@ -43,7 +43,6 @@ CreditLens/
 
 ### Prerequisites
 - Python 3.13+
-- Node.js (for React frontend)
 - Git
 
 ### Backend (FastAPI)
@@ -57,42 +56,10 @@ CreditLens/
    ```
 3. Start the server:
    ```bash
-   python -m uvicorn app:app --reload --port 8001
+   python -m uvicorn app:app --port 8000
    ```
-   - Server runs at: `http://127.0.0.1:8001`
+   - Server runs at: `http://127.0.0.1:8000`
    - API endpoint: `POST /predict`
-
-### Frontend (ReactJS)
-1. Navigate to the app directory:
-   ```bash
-   cd CreditLens/app
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   - Client runs at: `http://localhost:5173`
-
-### Usage
-1. Open `http://localhost:5173` in your browser
-2. Enter borrower financial details:
-   - Age (18-70)
-   - Monthly Income (NPR)
-   - Loan Amount Requested (NPR)
-   - Existing Debt (NPR)
-   - Employment Years
-   - Credit History (Good/Fair/Bad)
-   - Loan Duration (months)
-3. Click "Assess Credit Risk"
-4. View the prediction results:
-   - Default probability (percentage)
-   - Risk classification (Low/Medium/High)
-   - Contributing financial factors
-   - Human-readable explanation
 
 ## API Example
 ```bash
