@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+client/node_modules/
+
+# Next.js build
+client/.next*/
+client/tsconfig.tsbuildinfo
+out/
+dist/
+# Requirement description files (tracked for project documentation)
+about_project_description_draft_01.txt
+
+# Env & secrets
+.env
+.env.local
+*.env
+!*.env.example
+server/.venv/
+.venv/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.db
+*.sqlite3
+server/uploads/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

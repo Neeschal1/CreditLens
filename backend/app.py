@@ -1,4 +1,5 @@
 """FastAPI backend for CreditLens Credit Risk Assessment."""
+
 import os
 import json
 import numpy as np
@@ -8,40 +9,55 @@ import joblib
 from typing import List
 
 # Load model and scaler
-model_path = os.path.join(os.path.dirname(__file__), '..', 'app', 'credit_model.pkl')
-scaler_path = os.path.join(os.path.dirname(__file__), '..', 'app', 'scaler.pkl')
-cols_path = os.path.join(os.path.dirname(__file__), '..', 'app', 'feature_cols.json')
+model_path = os.path.join(os.path.dirname(__file__), "..", "app", "credit_model.pkl")
+scaler_path = os.path.join(os.path.dirname(__file__), "..", "app", "scaler.pkl")
+cols_path = os.path.join(os.path.dirname(__file__), "..", "app", "feature_cols.json")
 
 model = joblib.load(model_path)
 scaler = joblib.load(scaler_path)
-with open(cols_path, 'r') as f:
+with open(cols_path, "r") as f:
     feature_cols = json.load(f)
 
 app = FastAPI(title="CreditLens API", version="1.0.0")
 
+
 # Pydantic model for input
 class BorrowerInput(BaseModel):
     age: int = Field(..., ge=18, le=70, description="Borrower's age in years")
-    monthly_income: int = Field(..., ge=1000, le=500000, description="Monthly income in NPR")
-    loan_amount: int = Field(..., ge=10000, le=2000000, description="Loan amount requested in NPR")
-    existing_debt: int = Field(..., ge=0, le=1000000, description="Existing debt in NPR")
+    monthly_income: int = Field(
+        ..., ge=1000, le=500000, description="Monthly income in NPR"
+    )
+    loan_amount: int = Field(
+        ..., ge=10000, le=2000000, description="Loan amount requested in NPR"
+    )
+    existing_debt: int = Field(
+        ..., ge=0, le=1000000, description="Existing debt in NPR"
+    )
     employment_years: float = Field(..., ge=0, le=40, description="Employment years")
     credit_history: str = Field(..., description="Credit history (Good, Fair, Bad)")
     loan_duration: int = Field(..., ge=6, le=60, description="Loan duration in months")
 
+
 # Pydantic model for output
 class RiskOutput(BaseModel):
-    default_probability: float = Field(..., ge=0, le=1, description="Probability of default")
+    default_probability: float = Field(
+        ..., ge=0, le=1, description="Probability of default"
+    )
     risk_classification: str = Field(..., description="Low/Medium/High risk")
-    contributing_factors: List[str] = Field(..., description="Key factors contributing to risk score")
+    contributing_factors: List[str] = Field(
+        ..., description="Key factors contributing to risk score"
+    )
     explanation: str = Field(..., description="Human-readable explanation")
 
+
 # Mapping credit history
-credit_map = {'Good': -0.1, 'Fair': 0.0, 'Bad': 0.2}
+credit_map = {"Good": -0.1, "Fair": 0.0, "Bad": 0.2}
+
 
 @app.get("/")
 def root():
     return {"message": "CreditLens API is running", "version": "1.0.0"}
+
 
 @app.post("/predict", response_model=RiskOutput)
 def predict_risk(borrower: BorrowerInput):
@@ -56,8 +72,19 @@ def predict_risk(borrower: BorrowerInput):
         loan_duration = borrower.loan_duration
 
         # Create feature array in the same order as training
-        features = np.array([[age, monthly_income, loan_amount, existing_debt,
-                              employment_years, credit_history_encoded, loan_duration]])
+        features = np.array(
+            [
+                [
+                    age,
+                    monthly_income,
+                    loan_amount,
+                    existing_debt,
+                    employment_years,
+                    credit_history_encoded,
+                    loan_duration,
+                ]
+            ]
+        )
 
         # Scale features
         features_scaled = scaler.transform(features)
@@ -96,7 +123,7 @@ def predict_risk(borrower: BorrowerInput):
             default_probability=default_probability,
             risk_classification=risk_classification,
             contributing_factors=contributing_factors,
-            explanation=explanation
+            explanation=explanation,
         )
 
     except Exception as e:
