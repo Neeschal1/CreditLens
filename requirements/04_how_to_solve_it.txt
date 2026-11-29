@@ -1,0 +1,67 @@
+Stage 1: Build your own dataset
+Important requirement
+Don't download a ready-made Kaggle dataset.
+
+Generate approximately 2,000–3,000 synthetic borrower records using Python.
+
+Your dataset could contain:
+Feature	Example
+Age	28
+Monthly income	NPR 65,000
+Loan amount	NPR 500,000
+Existing debt	NPR 150,000
+Employment years	3
+Credit history	Good
+Loan duration	24 months
+Default	0 or 1
+
+Generate realistic relationships between income, debt, repayment capacity and default labels.
+
+Document how you generated the data, the assumptions you made, and how you assigned default labels.
+
+You can also use publicly available Nepal Rastra Bank reports to inform your assumptions about the financial environment.
+
+Be transparent: Synthetic data is not actual historical loan data. Your model demonstrates a methodology, not a validated real-world default prediction system.
+Stage 2: Perform exploratory data analysis
+Use Pandas, NumPy and Matplotlib.
+
+Analyze:
+- Income distribution.
+- Loan amount distribution.
+- Default vs non-default borrowers.
+- Relationship between existing debt and default.
+- Relationship between employment stability and default.
+Generate 3–4 meaningful visualizations.
+Stage 3: Build the machine learning model
+Start with two algorithms:
+1. Logistic Regression – baseline model.
+2. Random Forest Classifier – comparison model.
+Evaluate them using:
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+Pay particular attention to recall and precision for the default class. Accuracy alone can be misleading.
+
+Use feature importance or SHAP to explain the model's predictions.
+Stage 4: Build a simple application
+redirect to: "https://natis.vn/storage/solutions/images/sections/01KTNXC00DCWY9JYZCZHX4GBQD.png"
+
+
+Create a simple dashboard where someone can enter borrower details and receive:
+- Predicted default probability.
+- Risk classification (Low, Medium, High).
+- Credit risk explanation.
+- Important contributing financial factors.
+You don't need user authentication, payment integration, databases or complex infrastructure.
+Stage 5: Add a small AI component (optional)
+Add a simple AI-powered explanation feature.
+
+For example, the user asks:
+
+"Why is this borrower considered high risk?"
+
+The system uses the prediction results and feature contributions to generate a human-readable explanation.
+
+You could implement this using an LLM API, but it's not necessary for your basic submission. A rule-based explanation is perfectly acceptable and easier to demonstrate reliably.

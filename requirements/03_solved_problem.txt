@@ -1,0 +1,7 @@
+Financial institutions receive numerous loan applications. Manually evaluating every applicant can be time-consuming and inconsistent.
+
+CreditLens addresses three problems:
+1. Time-consuming assessment: Automates initial borrower risk evaluation.
+2. Inconsistent decisions: Uses consistent criteria to evaluate applicants.
+3. Lack of explainability: Shows which financial factors contribute to the predicted risk.
+The important part is that it doesn't simply predict whether someone will default. It provides reasons behind its prediction.

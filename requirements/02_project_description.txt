@@ -1,0 +1,36 @@
+Imagine a bank receives a loan application from someone requesting NPR 500,000.
+
+Before approving the loan, the bank wants to understand:
+- Does the applicant have a stable income?
+- How much existing debt do they have?
+- Can they afford monthly loan repayments?
+- What is their employment stability?
+- How likely are they to default?
+CreditLens analyzes these factors and generates a credit risk assessment.
+
+For example:
+Sample borrower assessment
+Medium risk
+
+Loan requested
+NPR 500K
+
+Monthly income
+NPR 65K
+
+Default probability
+28%
+
+Credit score
+620/850
+
+
+
+Risk factors
+- Existing debt is relatively high.
+- Income stability is moderate.
+- Repayment capacity needs further evaluation.
+  
+  Illustrative output, not a real borrower's assessment.
+
+The system should also explain why someone received a particular risk classification.
