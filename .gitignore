@@ -8,6 +8,10 @@ client/tsconfig.tsbuildinfo
 out/
 dist/
 
+# Text files (project requirements and drafts)
+*.txt
+requirements/
+
 # Env & secrets
 .env
 .env.local
