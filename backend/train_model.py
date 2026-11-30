@@ -10,7 +10,7 @@ from sklearn.metrics import classification_report, roc_auc_score, confusion_matr
 import joblib
 
 # Load dataset
-data_path = os.path.join(os.path.dirname(__file__), '..', 'requirements', 'credit_data.csv')
+data_path = os.path.join(os.path.dirname(__file__), '..', 'credit_data.csv')
 df = pd.read_csv(data_path)
 
 # Preprocessing

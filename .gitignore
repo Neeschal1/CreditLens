@@ -8,9 +8,6 @@ client/tsconfig.tsbuildinfo
 out/
 dist/
 
-# Requirement folder (synthetic data and drafts - not for GitHub)
-requirements/
-
 # Env & secrets
 .env
 .env.local
