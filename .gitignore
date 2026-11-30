@@ -9,8 +9,7 @@ out/
 dist/
 
 # Text files (project requirements and drafts)
-*.txt
-requirements/
+textfiles/
 
 # Env & secrets
 .env
